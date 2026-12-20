@@ -1,0 +1,48 @@
+'npx hardhat clean' running (wd: /home/claude/custody-tracker)
+'npx hardhat clean --global' running (wd: /home/claude/custody-tracker)
+Problem executing hardhat: ◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+'npx hardhat compile --force' running (wd: /home/claude/custody-tracker)
+INFO:Detectors:
+Detector: incorrect-equality
+CustodyTracker.exists(uint256) (contracts/CustodyTracker.sol#190-193) uses a dangerous strict equality:
+	- _consignments[id].state == State.None (contracts/CustodyTracker.sol#191)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: missing-zero-check
+RejectingReceiver.withdraw(address).target (contracts/mocks/RejectingReceiver.sol#10) lacks a zero-check on :
+		- (ok,data) = target.call(abi.encodeWithSignature(withdrawBond())) (contracts/mocks/RejectingReceiver.sol#11)
+RejectingReceiver.pickUp(address,uint256).target (contracts/mocks/RejectingReceiver.sol#22) lacks a zero-check on :
+		- (ok,None) = target.call{value: msg.value}(abi.encodeWithSignature(pickUp(uint256,bytes32),id,bytes32(0))) (contracts/mocks/RejectingReceiver.sol#23-25)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in ReentrantCarrier.receive() (contracts/mocks/ReentrantCarrier.sol#33-42):
+	External calls:
+	- tracker.withdrawBond() (contracts/mocks/ReentrantCarrier.sol#36-40)
+	State variables written after the call(s):
+	- reentryReverted = false (contracts/mocks/ReentrantCarrier.sol#37)
+	- reentryReverted = true (contracts/mocks/ReentrantCarrier.sol#39)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: timestamp
+CustodyTrackerV1.pickUp(uint256,string) (contracts/CustodyTrackerV1.sol#87-97) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(c.state == uint256(State.Created),bad state) (contracts/CustodyTrackerV1.sol#89)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+RejectingReceiver.withdraw(address) (contracts/mocks/RejectingReceiver.sol#10-17) uses assembly
+	- INLINE ASM (contracts/mocks/RejectingReceiver.sol#13-15)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in CustodyTracker.withdrawBond() (contracts/CustodyTracker.sol#384-391):
+	- (ok,None) = address(msg.sender).call{value: amount}() (contracts/CustodyTracker.sol#389)
+Low level call in RejectingReceiver.withdraw(address) (contracts/mocks/RejectingReceiver.sol#10-17):
+	- (ok,data) = target.call(abi.encodeWithSignature(withdrawBond())) (contracts/mocks/RejectingReceiver.sol#11)
+Low level call in RejectingReceiver.pickUp(address,uint256) (contracts/mocks/RejectingReceiver.sol#22-27):
+	- (ok,None) = target.call{value: msg.value}(abi.encodeWithSignature(pickUp(uint256,bytes32),id,bytes32(0))) (contracts/mocks/RejectingReceiver.sol#23-25)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (12 contracts with 102 detectors), 9 result(s) found

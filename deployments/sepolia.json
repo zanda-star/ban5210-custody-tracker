@@ -1,0 +1,17 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "address": "0x9a4F0c3ebf19A0B22f3890EF4D49bA2900326A64",
+  "deployTxHash": "0x5ff7fec8c2ea6298da4fed50acfa85cafdf800fb5200f17dbbdb03144499106a",
+  "deployGasUsed": "12891414",
+  "block": 12376077,
+  "admin": "0x703fAf956456b38C5733289ED68D8ddF5fFed31F",
+  "treasury": "0x703fAf956456b38C5733289ED68D8ddF5fFed31F",
+  "bondAmountWei": "200000000000000",
+  "constructorArgs": [
+    "0x703fAf956456b38C5733289ED68D8ddF5fFed31F",
+    "0x703fAf956456b38C5733289ED68D8ddF5fFed31F",
+    "200000000000000"
+  ],
+  "timestamp": "2026-12-20T12:00:49.830Z"
+}
